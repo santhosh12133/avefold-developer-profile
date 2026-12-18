@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Santhosh Kumar N — Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f3ef;
+      --card: #ffffff;
+      --text: #202824;
+      --muted: #727c75;
+      --line: #e9ede8;
+      --pill: #f3f6f1;
+      --accent: #557763;
+      --accent-soft: #e5eee5;
+      --shadow: 0 28px 80px rgba(45, 60, 48, .09);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #151b18;
+      --card: #202a24;
+      --text: #eff4ed;
+      --muted: #aab9ac;
+      --line: #354239;
+      --pill: #2d3a30;
+      --accent: #b8d8bd;
+      --accent-soft: #344a39;
+      --shadow: 0 28px 80px rgba(0, 0, 0, .24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .25s, color .25s;
+    }
+    .page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 32px clamp(22px, 5vw, 72px) 25px;
+    }
+    .topbar, .footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-mark { width: 25px; height: 25px; border: 1px solid var(--accent); border-radius: 50%; display: grid; place-items: center; color: var(--accent); font-size: 13px; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; background: var(--card); color: var(--text); font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .theme-toggle svg { width: 16px; height: 16px; }
+    .moon { display: block; }
+    .sun { display: none; }
+    [data-theme="dark"] .moon { display: none; }
+    [data-theme="dark"] .sun { display: block; }
+    main { flex: 1; display: grid; place-items: center; padding: 55px 0; }
+    .card { width: min(100%, 490px); padding: clamp(26px, 6vw, 46px); background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); transition: background .25s, border-color .25s; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
+    .avatar { width: 86px; height: 86px; display: grid; place-items: center; flex-shrink: 0; border-radius: 23px; background: var(--accent-soft); color: var(--accent); font-family: Georgia, serif; font-size: 30px; letter-spacing: -.06em; }
+    .availability { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+    .eyebrow { margin: 34px 0 10px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px, 9vw, 50px); font-weight: 400; letter-spacing: -.045em; line-height: 1.05; }
+    .role { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+    .intro { margin: 25px 0 0; max-width: 340px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .divider { height: 1px; margin: 32px 0 27px; background: var(--line); }
+    .section-heading { margin: 0 0 15px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .skills li { padding: 9px 13px; border-radius: 8px; background: var(--pill); color: var(--text); font-size: 12px; font-weight: 650; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 25px; }
+    .links a { color: var(--accent); font-size: 12px; font-weight: 700; text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    .links a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .footer { color: var(--muted); font-size: 11px; }
+    .footer span:last-child { letter-spacing: .06em; }
+    /* A quieter, editorial layout puts the profile and its links first. */
+    :root { --page: #f2f1ed; --card: #fcfcfa; --text: #202820; --muted: #5e6a60; --line: #dfe4dd; --pill: #eef2ec; --accent: #365f4b; --accent-soft: #dce9de; --shadow: 0 24px 70px rgba(34, 49, 38, .08); }
+    :root[data-theme="dark"] { --page: #131a16; --card: #1c2820; --text: #f1f5ee; --muted: #b3c2b5; --line: #38483c; --pill: #2a3a2e; --accent: #b5d9be; --accent-soft: #354d3b; --shadow: 0 24px 70px rgba(0, 0, 0, .24); }
+    body { background: radial-gradient(ellipse at 50% 0%, var(--accent-soft), transparent 48%), var(--page); }
+    .page { max-width: 1600px; margin: auto; }
+    .brand { letter-spacing: .08em; min-width: 0; }
+    .brand-mark { width: 30px; height: 30px; flex-shrink: 0; font-family: Georgia, serif; font-size: 14px; }
+    .theme-toggle { min-height: 44px; flex-shrink: 0; padding: 10px 15px; transition: border-color .2s, transform .2s, background .2s; }
+    .theme-toggle:hover { transform: translateY(-2px); }
+    main { padding: 45px 0 55px; }
+    .card { width: min(100%, 640px); padding: clamp(28px, 6vw, 56px); border-radius: 18px; animation: arrive .6s ease-out both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .card-top { align-items: center; }
+    .avatar { width: 72px; height: 72px; border-radius: 18px; font-size: 27px; }
+    .availability { border: 0; padding: 0; font-size: 11px; letter-spacing: .04em; }
+    .eyebrow { margin: 42px 0 13px; font-size: 11px; letter-spacing: .14em; }
+    h1 { max-width: 500px; font-size: clamp(40px, 7vw, 62px); line-height: 1.02; letter-spacing: -.045em; }
+    .role { margin-top: 15px; color: var(--text); font-size: 17px; font-weight: 600; }
+    .intro { margin-top: 13px; font-size: 14px; line-height: 1.7; }
+    .divider { margin: 32px 0; }
+    .section-heading { margin-bottom: 14px; font-size: 11px; }
+    .skills li { border: 1px solid var(--line); border-radius: 7px; padding: 9px 13px; font-size: 13px; }
+    .links { gap: 10px; margin-top: 34px; }
+    .links a { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 11px 16px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: 13px; transition: transform .2s, background .2s, border-color .2s; }
+    .links a:first-child { background: var(--accent); border-color: var(--accent); color: var(--card); }
+    .links a:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--pill); text-decoration: none; }
+    .links a:first-child:hover { background: var(--text); border-color: var(--text); }
+    .contact-action { margin-top: 20px; }
+    .contact-button { min-height: 46px; padding: 11px 16px; border: 1px solid var(--accent); border-radius: 8px; background: transparent; color: var(--accent); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s; }
+    .contact-button:hover:not([aria-disabled="true"]) { background: var(--pill); transform: translateY(-2px); }
+    .contact-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .contact-button[aria-disabled="true"] { opacity: .65; cursor: wait; }
+    .contact-status { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .contact-status:empty { display: none; }
+    .footer { font-size: 11px; }
+    @media (max-width: 480px) {
+      .page { padding: 22px 20px; }
+      .topbar { gap: 10px; }
+      main { padding: 30px 0; }
+      .card { padding: 28px 24px; }
+      .card-top { align-items: flex-start; }
+      .avatar { width: 72px; height: 72px; border-radius: 19px; }
+      .availability { margin-top: 8px; font-size: 10px; }
+      .eyebrow { margin-top: 34px; }
+      .links a:first-child { flex-basis: 100%; }
+      .links a:not(:first-child) { flex: 1; }
+      .contact-button { width: 100%; }
+      .footer span:last-child { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+  <script>
+    // Apply the saved preference before the page paints to avoid a theme flash.
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('profile-theme'); } catch (error) { /* Storage is optional. */ }
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.dataset.theme = savedTheme;
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">S</span> Santhosh Kumar N</div>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </header>
+
+    <main>
+      <article class="card" aria-labelledby="profile-name">
+        <div class="card-top">
+          <div class="avatar" aria-hidden="true">SK</div>
+          <span class="availability">BENGALURU, INDIA</span>
+        </div>
+        <p class="eyebrow">Hello, I'm</p>
+        <h1 id="profile-name">Santhosh Kumar&nbsp;N</h1>
+        <p class="role">Software Engineer</p>
+        <p class="intro">Based in Bengaluru, India.</p>
+        <div class="divider" aria-hidden="true"></div>
+        <h2 class="section-heading">Technical skills</h2>
+        <ul class="skills">
+          <li>Python</li>
+          <li>Java</li>
+          <li>JavaScript</li>
+        </ul>
+        <nav class="links" aria-label="Profile links">
+          <a href="https://santhoshkumarn.vercel.app/">Portfolio ↗</a>
+          <a href="https://github.com/santhosh12133">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/santhosh-kumar-n-4b4b84310/">LinkedIn ↗</a>
+        </nav>
+        <div class="contact-action">
+          <button class="contact-button" type="button">Save contact ↓</button>
+          <p class="contact-status" role="status" aria-live="polite"></p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer"><span>Santhosh Kumar N · Software Engineer</span><span>BENGALURU, INDIA</span></footer>
+  </div>
+  <script>
+    const themeButton = document.querySelector('.theme-toggle');
+    const themeLabel = document.querySelector('.theme-label');
+    function updateThemeButton() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+      themeButton.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    updateThemeButton();
+    themeButton.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = nextTheme;
+      try { localStorage.setItem('profile-theme', nextTheme); } catch (error) { /* Storage is optional. */ }
+      updateThemeButton();
+    });
+
+    const contactEmail = 'santhoshkumarn.ai21@gmail.com';
+    const contactButton = document.querySelector('.contact-button');
+    const contactStatus = document.querySelector('.contact-status');
+    const escapeVCard = value => value.replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+    contactButton.addEventListener('click', () => {
+      if (contactButton.getAttribute('aria-disabled') === 'true') return;
+      contactStatus.textContent = '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+        contactStatus.textContent = 'Contact download is unavailable because the email address has not been configured.';
+        return;
+      }
+      contactButton.setAttribute('aria-disabled', 'true');
+      let objectUrl;
+      let downloadLink;
+      try {
+        const vCard = [
+          'BEGIN:VCARD', 'VERSION:3.0', 'N:;Santhosh Kumar N;;;',
+          'FN:' + escapeVCard('Santhosh Kumar N'),
+          'TITLE:' + escapeVCard('Software Engineer'),
+          'EMAIL;TYPE=INTERNET:' + escapeVCard(contactEmail),
+          'URL:https://santhoshkumarn.vercel.app/', 'END:VCARD', ''
+        ].join('\r\n');
+        objectUrl = URL.createObjectURL(new Blob([vCard], { type: 'text/vcard;charset=utf-8' }));
+        downloadLink = document.createElement('a');
+        downloadLink.href = objectUrl;
+        downloadLink.download = 'santhosh-kumar-n.vcf';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        contactStatus.textContent = 'Your contact download has started.';
+      } catch (error) {
+        contactStatus.textContent = 'Unable to start the contact download. Please try again.';
+      } finally {
+        if (downloadLink) downloadLink.remove();
+        if (objectUrl) setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+        setTimeout(() => { contactButton.removeAttribute('aria-disabled'); }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>
