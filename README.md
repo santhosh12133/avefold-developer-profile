@@ -2,6 +2,8 @@
 
 A responsive personal profile card for Santhosh Kumar N, a software engineer based in Bengaluru, India. The page presents technical skills and professional links, and lets visitors save a contact card.
 
+[View the live profile](https://avefold-developer-profile.vercel.app/)
+
 ## Features
 
 - Responsive layout for desktop, tablet, and mobile screens.
@@ -35,9 +37,9 @@ CSS custom properties define both color themes. A saved preference takes priorit
 - Chrome responsive previews were inspected at widths of 320, 375, 430, 768, and 1440 pixels in both themes. The final screenshots were regenerated at 1440 × 900, 768 × 1024, and 390 × 844 in both themes.
 - Playwright checks at those screenshot sizes found no horizontal overflow or page console errors. Keyboard tab order and focus outlines, theme persistence, contact download and vCard fields, animations, and reduced-motion behavior passed.
 - Selected text and button color combinations exceeded a 4.5:1 contrast ratio in both themes. Simulated checks covered storage failure, duplicate download protection, retry, and error feedback.
+- On the production site, Chrome checks confirmed that the layout fit at 375 px and 1280 px, the theme persisted after reloading, and the contact download started. The portfolio, GitHub and LinkedIn links opened the intended profiles in the test browser.
 
 ## Known limitations
 
-- The external link URLs are configured as supplied; their availability could not be confirmed in the test environment because DNS resolution failed.
 - Physical devices, other browsers, and screen readers have not been comprehensively tested.
 - If browser storage is unavailable, theme changes work for the current page but cannot persist. Download feedback confirms initiation, not import into a contact app.
